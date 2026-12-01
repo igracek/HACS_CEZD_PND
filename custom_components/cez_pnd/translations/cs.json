@@ -83,10 +83,12 @@
           "scan_time": "Čas denního stahování (HH:MM)",
           "debug_mode": "Aktivovat ladicí režim (Debug Mode)",
           "debug_dir": "Složka pro ladicí soubory a snímky",
-          "cost_tracking": "Počítat náklady na elektřinu"
+          "cost_tracking": "Počítat náklady na elektřinu",
+          "price_production": "Cena za dodávku do sítě (volitelná)"
         },
         "data_description": {
-          "price_single": "Pro oddělené ceny VT a NT vyberte entitu HDO."
+          "price_single": "Pro oddělené ceny VT a NT vyberte entitu HDO.",
+          "price_production": "Prázdné pole vypne kompenzaci pro toto cenové období; nula je výslovná nulová cena. Statistiku kompenzace vyberte v nastavení Energie."
         }
       },
       "costs": {
@@ -96,6 +98,7 @@
           "price_single": "Cena elektřiny (včetně DPH)",
           "price_vt": "Variabilní cena ve VT (včetně DPH)",
           "price_nt": "Variabilní cena v NT (včetně DPH)",
+          "price_production": "Cena za dodávku do sítě (volitelná)",
           "price_valid_from": "Ceny platí od"
         }
       }

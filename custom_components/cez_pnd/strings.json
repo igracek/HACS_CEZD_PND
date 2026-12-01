@@ -84,10 +84,12 @@
           "scan_time": "Daily scan time (HH:MM)",
           "debug_mode": "Enable Debug Mode",
           "debug_dir": "Directory for debug dumps and screenshots",
-          "cost_tracking": "Calculate energy costs"
+          "cost_tracking": "Calculate energy costs",
+          "price_production": "Export compensation price (optional)"
         },
         "data_description": {
-          "price_single": "To use separate high and low tariff prices, select an HDO tariff entity."
+          "price_single": "To use separate high and low tariff prices, select an HDO tariff entity.",
+          "price_production": "Leave empty to disable export compensation for this price period; zero is an explicit zero price. Select the compensation statistic in Energy settings."
         }
       },
       "costs": {
@@ -97,6 +99,7 @@
           "price_single": "Electricity price (including VAT)",
           "price_vt": "High-tariff variable price (including VAT)",
           "price_nt": "Low-tariff variable price (including VAT)",
+          "price_production": "Export compensation price (optional)",
           "price_valid_from": "Prices valid from"
         }
       }

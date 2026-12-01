@@ -45,6 +45,7 @@ def merge_price_period(
     price_vt: Any,
     price_nt: Any,
     currency: str,
+    price_production: Any = None,
 ) -> list[dict[str, str]]:
     """Validate a schedule and add or replace one effective price period."""
     currency = str(currency).strip().upper()
@@ -66,6 +67,8 @@ def merge_price_period(
                 "currency": currency,
             }
         )
+        if raw.get("price_production") is not None:
+            normalized[-1]["price_production"] = _price_string(raw["price_production"])
 
     period = {
         "valid_from": _date_string(valid_from),
@@ -73,6 +76,8 @@ def merge_price_period(
         "price_nt": _price_string(price_nt),
         "currency": currency,
     }
+    if price_production is not None:
+        period["price_production"] = _price_string(price_production)
     normalized = [p for p in normalized if p["valid_from"] != period["valid_from"]]
     normalized.append(period)
     normalized.sort(key=lambda item: item["valid_from"])

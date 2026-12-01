@@ -48,6 +48,7 @@ from .const import (
     CONF_PASSWORD,
     CONF_PRICE_CURRENCY,
     CONF_PRICE_NT,
+    CONF_PRICE_PRODUCTION,
     CONF_PRICE_SCHEDULE,
     CONF_PRICE_SINGLE,
     CONF_PRICE_VALID_FROM,
@@ -724,7 +725,7 @@ class CezPndOptionsFlowHandler(config_entries.OptionsFlow):
         entry = self.entry
         clean_options = {k: v for k, v in self._pending_options.items() if k != CONF_PASSWORD}
         if not clean_options.get(CONF_COST_TRACKING, False):
-            for key in (CONF_PRICE_SINGLE, CONF_PRICE_VT, CONF_PRICE_NT, CONF_PRICE_VALID_FROM):
+            for key in (CONF_PRICE_SINGLE, CONF_PRICE_VT, CONF_PRICE_NT, CONF_PRICE_PRODUCTION, CONF_PRICE_VALID_FROM):
                 clean_options.pop(key, None)
         current_options = getattr(entry, "options", {})
         if schedule is not None:
@@ -768,8 +769,12 @@ class CezPndOptionsFlowHandler(config_entries.OptionsFlow):
                     price_vt=vt,
                     price_nt=nt,
                     currency=str(self.hass.config.currency).upper(),
+                    price_production=user_input.get(CONF_PRICE_PRODUCTION),
                 )
                 self._pending_options[CONF_PRICE_VALID_FROM] = user_input[CONF_PRICE_VALID_FROM]
+                self._pending_options.pop(CONF_PRICE_PRODUCTION, None)
+                if user_input.get(CONF_PRICE_PRODUCTION) is not None:
+                    self._pending_options[CONF_PRICE_PRODUCTION] = user_input[CONF_PRICE_PRODUCTION]
                 if has_hdo:
                     self._pending_options[CONF_PRICE_VT] = vt
                     self._pending_options[CONF_PRICE_NT] = nt
@@ -912,9 +917,17 @@ class CezPndOptionsFlowHandler(config_entries.OptionsFlow):
             )] = _ConditionalDateSelector(
                 selector.DateSelectorConfig(), tracking
             )
+            fields[vol.Optional(
+                CONF_PRICE_PRODUCTION,
+                description={"suggested_value": get_val(CONF_PRICE_PRODUCTION)},
+            )] = _ConditionalNumberSelector(price_config, tracking)
             return vol.Schema(fields)
 
         price_selector = selector.NumberSelector(price_config)
+        fields[vol.Optional(
+            CONF_PRICE_PRODUCTION,
+            description={"suggested_value": get_val(CONF_PRICE_PRODUCTION)},
+        )] = price_selector
         if has_hdo:
             fields[vol.Optional(
                 CONF_PRICE_VT, description={"suggested_value": get_val(CONF_PRICE_VT)}

@@ -8,6 +8,13 @@ Nativní HACS integrace pro Home Assistant (vyvinuto pro **Home Assistant 2026.1
 
 ![Logo integrace](custom_components/cez_pnd/brand/logo.png)
 
+## Novinky ve verzi 1.1.11 (kandidát k vydání)
+
+- [Oprava #9](https://github.com/igracek/HACS_CEZD_PND/issues/9): opakovaný import staršího okna zahrne poslední UTC hodinu i v dotazu na Recorder. Následující součty se posunou jen o skutečnou změnu energie/nákladů, nikoli o poslední hodinu navíc. Již poškozené součty samotná aktualizace neopraví; po kontrole historie je nutné nativně znovu stáhnout rozsah od posledního správného dne až po poslední uložený den.
+- [Funkce #10](https://github.com/igracek/HACS_CEZD_PND/issues/10): v možnostech výpočtu nákladů je volitelná „Cena za dodávku do sítě“ (`price_production`, CZK/kWh při měně HA CZK), se stejnou platností cen jako VT/NT. Prázdné pole zachová dosavadní statistiky, výslovná nula vytváří nulovou kompenzaci. Platí dosavadní cenová politika 0–10000, pouze konečná čísla.
+- Nová externí statistika `cez_pnd:<ean>_production_cost` („ČEZ PND Kompenzace za dodávku“) obsahuje kladný příjem: platná dodávka kWh × cena, hodinový `state` a kumulativní `sum` v měně HA. V nastavení Energie u dodávky `cez_pnd:<ean>_production` vyberte tuto statistiku jako kompenzaci (`stat_compensation`); přiřazení není automatické. Denní/měsíční částky počítá HA ze změn součtu, bez pomocných entit. Historii nové statistiky doplní běžné `cez_pnd.fetch_data` pro požadované období; změna ceny sama historii nepřepočítá. Období bez ceny kompenzace se neodhadují, dříve uložená historie se vypnutím nemaže.
+- Kandidát je ověřen zdrojovými testy; aktivace v HA, živá kontrola Recorderu a online bezpečnostní brána před zveřejněním zůstávají samostatné kroky.
+
 ## Novinky ve verzi 1.1.10
 
 - Podpora odběrných míst bez výroby/dodávky (-A): chybějící nebo prázdná volitelná sestava výroby už neblokuje dokončení odběrného místa.

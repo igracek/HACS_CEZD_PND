@@ -33,6 +33,7 @@ from .const import (
     STATISTIC_COST_VT,
     STATISTIC_PREFIX,
     STATISTIC_PRODUCTION,
+    STATISTIC_PRODUCTION_COST,
     mask_ean,
 )
 from .models import IntervalRecord, ParsedPndData
@@ -384,6 +385,23 @@ class PndStatisticsManager:
                 summary[STATISTIC_COST_TOTAL] = await self._async_import_total_cost_hours(total_hourly)
             else:
                 summary[STATISTIC_COST_TOTAL] = dict(complete=0, submitted=0)
+        if self._cost_currency() and any(
+            period.get("price_production") is not None for period in self.price_schedule
+        ):
+            summary[STATISTIC_PRODUCTION_COST] = await self._async_import_single_statistic(
+                self._get_statistic_id(STATISTIC_PRODUCTION_COST),
+                f"ČEZ PND Kompenzace za dodávku ({masked})",
+                intervals,
+                self._interval_production_cost,
+                validity_fn=lambda record: (
+                    record.is_valid_production
+                    and (period := self._price_period(record)) is not None
+                    and period.get("price_production") is not None
+                ),
+                unit_class=None,
+                unit_of_measurement=self._cost_currency(),
+                value_label=self._price_currency(),
+            )
         for counts in summary.values():
             counts["expected"] = expected or counts["complete"]
             counts["skipped"] = counts["expected"] - counts["complete"]
@@ -480,6 +498,13 @@ class PndStatisticsManager:
             return 0.0
         price_key = "price_vt" if is_vt else "price_nt"
         return float(Decimal(str(record.consumption_kwh)) * Decimal(period[price_key]))
+
+    def _interval_production_cost(self, record: IntervalRecord) -> float:
+        """Positive compensation, using the existing effective price schedule."""
+        period = self._price_period(record)
+        if period is None or period.get("price_production") is None:
+            return 0.0
+        return float(Decimal(str(record.production_kwh)) * Decimal(period["price_production"]))
 
     def _price_period(self, record: IntervalRecord) -> Optional[Dict[str, str]]:
         """Resolve a period by the interval's local calendar date."""
@@ -655,8 +680,10 @@ class PndStatisticsManager:
         min_start_dt = sorted_batch_hours[0]
         max_start_dt = sorted_batch_hours[-1]
 
-        # 2. Fetch existing statistics in the batch window [min_start_dt, max_start_dt]
-        prev_batch_stats = await self._async_get_existing_statistics(statistic_id, min_start_dt, max_start_dt)
+        # 2. Recorder's end is exclusive; include the last UTC hour of the batch.
+        prev_batch_stats = await self._async_get_existing_statistics(
+            statistic_id, min_start_dt, max_start_dt + timedelta(hours=1)
+        )
 
         # 3. Fetch baseline sum strictly preceding this batch window
         base_sum = await self._async_get_baseline_sum(statistic_id, min_start_dt)

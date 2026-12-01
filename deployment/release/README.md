@@ -18,8 +18,16 @@ Provenance HA 2026.10.4 je připnuta na veřejný commit
 Gate kontroluje SHA-256 jeho `pyproject.toml` a
 `homeassistant/package_constraints.txt`, verzi HA, Python `>=3.14.2` a pin
 `requests==2.34.2`; PyPI metadata následně ověřují celý aktivní graf.
-Diagnostika porovnává instalované verze se snapshotem pro aplikaci **1.1.10**,
+Diagnostika porovnává instalované verze se snapshotem pro aplikaci **1.1.11**,
 ale neprovádí živý OSV dotaz a netvrdí budoucí bezpečnost.
+
+Kandidát 1.1.11 mění pouze identitu aplikace, nikoli balíčky closure.
+Historický `advisory-attestation.json` zůstává beze změny: jeho hashe manifestu
+a SBOM neodpovídají kandidátu a offline brána proto správně odmítne drift.
+Před exportem musí správce přes skutečné online `--print-attestation` vytvořit
+nový snapshot, zkontrolovat návratový kód 0 a `passed_at_snapshot`, teprve poté
+jej uložit a znovu spustit běžnou online bránu. Starý čistý snapshot nesmí být
+pouze přehashován nebo nahrazen neúspěšným výstupem.
 
 - `requirements.in` přesně pinuje dva kořeny vlastněné integrací a
   `requests==2.34.2`, který poskytuje HA Core.

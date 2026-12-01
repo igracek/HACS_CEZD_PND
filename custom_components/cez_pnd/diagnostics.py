@@ -55,10 +55,10 @@ _SBOM_ROLES = {
 _SHA256_RE = re.compile(r"[0-9a-f]{64}")
 _HISTORICAL_SNAPSHOT_APPLICATION = {
     "type": "application",
-    "bom-ref": "pkg:github/igracek/HACS_CEZD_PND@1.1.10",
+    "bom-ref": "pkg:github/igracek/HACS_CEZD_PND@1.1.11",
     "name": "HACS_CEZD_PND",
-    "version": "1.1.10",
-    "purl": "pkg:github/igracek/HACS_CEZD_PND@1.1.10",
+    "version": "1.1.11",
+    "purl": "pkg:github/igracek/HACS_CEZD_PND@1.1.11",
 }
 _EXPECTED_SBOM_CLOSURE = {
     "attrs": ("26.1.0", "shared_with_ha_core"),

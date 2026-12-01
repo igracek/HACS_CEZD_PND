@@ -1,8 +1,8 @@
 {
   "artifacts": {
     "lock_sha256": "bffb0acb63809ee57418a4f0c10fc0ef43d65599e3b084539b5e78bd58d3c99b",
-    "manifest_sha256": "6ca4e33718a212e4b80b2c0bd98f071833add7def84efa4da94193dc4f902b7a",
-    "sbom_sha256": "b4153fe0f87c978393ad7e3e4bb2038089d9ea9828d1061c058cc2e10ed7098c"
+    "manifest_sha256": "ce31a1283c038ddcbfc220157a1e9905b640f0d60d99248e368b7e21a136407e",
+    "sbom_sha256": "7a51c0ea490feb407087a462140e22af7bc43a9d1673f0e2fca2afa2e741f212"
   },
   "baseline": {
     "home_assistant": "2026.10.4",
@@ -10,7 +10,7 @@
     "python": "3.14",
     "resolved_at": "2026-11-20"
   },
-  "checked_at": "2026-11-20T22:46:53Z",
+  "checked_at": "2026-12-01T18:21:41Z",
   "database": "OSV.dev",
   "database_endpoint": "https://api.osv.dev/v1/querybatch",
   "future_safety_guarantee": false,
